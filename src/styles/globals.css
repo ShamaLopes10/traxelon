@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Google Fonts already loaded via index.html ── */
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #ffffff;
+    color: #0d1f2d;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  /* ── Dark hero grid texture ── */
+  .hero-grid::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(26,140,130,.18) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26,140,130,.18) 1px, transparent 1px);
+    background-size: 44px 44px;
+    pointer-events: none;
+  }
+
+  /* ── Hero glow orb ── */
+  .hero-orb::after {
+    content: '';
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(26,140,130,.25) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  /* ── Modal header grid texture ── */
+  .modal-grid::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(26,140,130,.18) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26,140,130,.18) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  /* ── Nav underline hover ── */
+  .nav-link {
+    position: relative;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.92rem;
+    color: rgba(255,255,255,.7);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color .2s;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #22b5a8;
+    border-radius: 2px;
+    transition: width .25s ease;
+  }
+  .nav-link:hover,
+  .nav-link.active { color: #ffffff; }
+  .nav-link:hover::after,
+  .nav-link.active::after { width: 100%; }
+
+  /* ── Auth field icon positioning ── */
+  .field-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 17px;
+    height: 17px;
+    color: #aabec4;
+    pointer-events: none;
+    transition: color .2s;
+  }
+
+  /* ── FAQ accordion ── */
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .35s ease;
+  }
+  .faq-answer.open {
+    max-height: 300px;
+  }
+
+  /* ── Usage bar fill animation ── */
+  .usage-fill {
+    transition: width .6s ease;
+  }
+
+  /* ── Select custom arrow ── */
+  .custom-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235c7a85' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
+    appearance: none;
+  }
+}
